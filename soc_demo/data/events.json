@@ -1,0 +1,114 @@
+{
+  "_note": "Sample log events for the demo. Each event has an event_ref the agents must cite. In COMP/IT 499 these will come from the real lab through Wazuh.",
+  "WS01": [
+    {
+      "event_ref": "EVT-1001",
+      "time": "2026-12-01T02:14:05-08:00",
+      "source": "Windows Security",
+      "event_id": "4625",
+      "summary": "Failed network logon (type 3) for j.rivera from 10.10.20.55. Reason: unknown user name or bad password."
+    },
+    {
+      "event_ref": "EVT-1002",
+      "time": "2026-12-01T02:14:06-08:00 to 02:17:30-08:00",
+      "source": "Windows Security",
+      "event_id": "4625",
+      "summary": "37 more failed network logons for j.rivera from 10.10.20.55, about one every 5 seconds."
+    },
+    {
+      "event_ref": "EVT-1003",
+      "time": "2026-12-01T02:17:42-08:00",
+      "source": "Windows Security",
+      "event_id": "4624",
+      "summary": "Successful network logon (type 3) for j.rivera from 10.10.20.55."
+    },
+    {
+      "event_ref": "EVT-1004",
+      "time": "2026-12-01T02:14:00-08:00 to 02:17:45-08:00",
+      "source": "Zeek conn.log",
+      "event_id": "conn",
+      "summary": "41 SMB connections (TCP 445) from 10.10.20.55 to WS01 (10.10.20.21)."
+    },
+    {
+      "event_ref": "EVT-1005",
+      "time": "2026-11-30T17:02:11-08:00",
+      "source": "Windows Security",
+      "event_id": "4634",
+      "summary": "j.rivera logged off WS01 at the end of the workday (interactive session)."
+    }
+  ],
+  "FS01": [
+    {
+      "event_ref": "EVT-2001",
+      "time": "2026-06-12T10:22:40-07:00",
+      "source": "Windows Security",
+      "event_id": "4698",
+      "summary": "Scheduled task NightlyBackup created by LAB\\a.chen. Runs daily at 01:00 as LAB\\svc_backup."
+    },
+    {
+      "event_ref": "EVT-2002",
+      "time": "2026-12-01T01:00:03-08:00",
+      "source": "Sysmon",
+      "event_id": "1",
+      "summary": "powershell.exe -NoProfile -EncodedCommand started by LAB\\svc_backup. Parent: svchost.exe (Task Scheduler)."
+    },
+    {
+      "event_ref": "EVT-2005",
+      "time": "2026-12-01T01:00:04-08:00",
+      "source": "PowerShell Operational",
+      "event_id": "4104",
+      "summary": "Script block logging shows the decoded command: Compress-Archive of D:\\Shares to \\\\BACKUP01\\nightly. Same script text as the last 30 nights."
+    },
+    {
+      "event_ref": "EVT-2003",
+      "time": "2026-12-01T01:00:05-08:00",
+      "source": "Sysmon",
+      "event_id": "3",
+      "summary": "powershell.exe (svc_backup) connected to BACKUP01 (10.10.20.40) on TCP 445."
+    },
+    {
+      "event_ref": "EVT-2004",
+      "time": "2026-11-01 to 2026-11-30, daily at 01:00",
+      "source": "Sysmon and PowerShell Operational",
+      "event_id": "1, 4104",
+      "summary": "The same task ran every night at 01:00 as svc_backup with the same command line and the same decoded script."
+    }
+  ],
+  "WS02": [
+    {
+      "event_ref": "EVT-3001",
+      "time": "2026-11-30T23:38:02-08:00",
+      "source": "Windows Security",
+      "event_id": "4624",
+      "summary": "Remote Desktop logon (type 10) for LAB\\a.chen from IT-ADMIN01 (10.10.20.12)."
+    },
+    {
+      "event_ref": "EVT-3002",
+      "time": "2026-11-30T23:40:51-08:00",
+      "source": "Sysmon",
+      "event_id": "11",
+      "summary": "File created: C:\\ProgramData\\RemoteHelp\\rhagent.exe, in a.chen's Remote Desktop session."
+    },
+    {
+      "event_ref": "EVT-3003",
+      "time": "2026-11-30T23:41:16-08:00",
+      "source": "Windows System",
+      "event_id": "7045",
+      "summary": "Service RemoteHelpAgent installed, running as LocalSystem from C:\\ProgramData\\RemoteHelp\\rhagent.exe."
+    },
+    {
+      "event_ref": "EVT-3005",
+      "time": "2026-11-30T23:41:16-08:00",
+      "source": "Windows Security",
+      "event_id": "4697",
+      "summary": "A service was installed: RemoteHelpAgent. Installed by LAB\\a.chen."
+    },
+    {
+      "event_ref": "EVT-3004",
+      "time": "2026-11-30T23:41:30-08:00",
+      "source": "Sysmon",
+      "event_id": "3",
+      "summary": "rhagent.exe connected to 203.0.113.50 on TCP 443 (outside the organization)."
+    }
+  ]
+}

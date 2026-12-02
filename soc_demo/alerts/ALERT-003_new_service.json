@@ -1,0 +1,51 @@
+{
+  "id": "ALERT-003",
+  "timestamp": "2026-11-30T23:41:16-08:00",
+  "rule": {
+    "id": "61138",
+    "level": 7,
+    "description": "New Windows service installed",
+    "groups": [
+      "windows",
+      "system",
+      "service_install"
+    ],
+    "mitre": {
+      "id": [
+        "T1543.003"
+      ],
+      "tactic": [
+        "Persistence"
+      ],
+      "technique": [
+        "Windows Service"
+      ]
+    }
+  },
+  "agent": {
+    "id": "004",
+    "name": "WS02",
+    "ip": "10.10.20.22"
+  },
+  "manager": {
+    "name": "wazuh-manager"
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "data": {
+    "win": {
+      "system": {
+        "eventID": "7045",
+        "channel": "System",
+        "computer": "WS02.lab.local"
+      },
+      "eventdata": {
+        "serviceName": "RemoteHelpAgent",
+        "imagePath": "C:\\ProgramData\\RemoteHelp\\rhagent.exe",
+        "accountName": "LocalSystem"
+      }
+    }
+  },
+  "full_log": "Service RemoteHelpAgent installed on WS02 at 23:41:16, running as LocalSystem from C:\\ProgramData\\RemoteHelp\\rhagent.exe."
+}
