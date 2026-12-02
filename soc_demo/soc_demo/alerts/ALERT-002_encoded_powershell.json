@@ -1,0 +1,30 @@
+{
+  "id": "ALERT-002",
+  "timestamp": "2026-12-01T01:00:03-08:00",
+  "rule": {
+    "id": "92057",
+    "level": 8,
+    "description": "PowerShell started with an encoded command",
+    "groups": ["windows", "sysmon", "powershell"],
+    "mitre": {
+      "id": ["T1059.001"],
+      "tactic": ["Execution"],
+      "technique": ["PowerShell"]
+    }
+  },
+  "agent": { "id": "005", "name": "FS01", "ip": "10.10.20.30" },
+  "manager": { "name": "wazuh-manager" },
+  "decoder": { "name": "windows_eventchannel" },
+  "data": {
+    "win": {
+      "system": { "eventID": "1", "channel": "Microsoft-Windows-Sysmon/Operational", "computer": "FS01.lab.local" },
+      "eventdata": {
+        "user": "LAB\\svc_backup",
+        "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "parentImage": "C:\\Windows\\System32\\svchost.exe",
+        "commandLine": "powershell.exe -NoProfile -EncodedCommand <base64 omitted>"
+      }
+    }
+  },
+  "full_log": "Sysmon process creation: powershell.exe with -EncodedCommand, run as LAB\\svc_backup, parent svchost.exe (Task Scheduler), on FS01 at 01:00:03."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ALERT-001",
+  "timestamp": "2026-12-01T02:17:42-08:00",
+  "rule": {
+    "id": "60204",
+    "level": 10,
+    "description": "Multiple Windows logon failures followed by a successful logon",
+    "groups": ["windows", "authentication_failures", "authentication_success"],
+    "mitre": {
+      "id": ["T1110"],
+      "tactic": ["Credential Access"],
+      "technique": ["Brute Force"]
+    }
+  },
+  "agent": { "id": "003", "name": "WS01", "ip": "10.10.20.21" },
+  "manager": { "name": "wazuh-manager" },
+  "decoder": { "name": "windows_eventchannel" },
+  "data": {
+    "win": {
+      "system": { "eventID": "4624", "channel": "Security", "computer": "WS01.lab.local" },
+      "eventdata": {
+        "targetUserName": "j.rivera",
+        "ipAddress": "10.10.20.55",
+        "logonType": "3"
+      }
+    }
+  },
+  "full_log": "38 failed logons (Event ID 4625) for account j.rivera from 10.10.20.55 between 02:14:05 and 02:17:30, then a successful network logon (Event ID 4624) from the same address at 02:17:42."
+}

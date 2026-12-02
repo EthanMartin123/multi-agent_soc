@@ -1,0 +1,384 @@
+{
+  "_note": "Saved agent answers used only in --demo mode, so the demo can run without an API key. Live mode calls Claude instead.",
+  "manager|ALERT-001": [
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        1180,
+        96
+      ],
+      "delay": 0.9,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "assign_to_triage",
+          "input": {
+            "note": "Many failed logons for j.rivera on WS01, then a success from the same address. Check the source address and whether the success came from the same burst.",
+            "priority_hint": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "usage": [
+        1320,
+        22
+      ],
+      "delay": 0.5,
+      "content": [
+        {
+          "type": "text",
+          "text": "Assigned to triage."
+        }
+      ]
+    }
+  ],
+  "triage|ALERT-001": [
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        1650,
+        70
+      ],
+      "delay": 1.0,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_related_events",
+          "input": {
+            "host": "WS01"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        2310,
+        88
+      ],
+      "delay": 0.9,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "10.10.20.55"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "j.rivera"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "usage": [
+        2570,
+        410
+      ],
+      "delay": 1.6,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "classification": "Password guessing followed by a successful logon",
+            "category": "credential_attack",
+            "verdict": "likely_real",
+            "severity": "high",
+            "priority": "P1",
+            "recommended_next_step": "escalate_to_investigation",
+            "confidence": 0.9,
+            "evidence": [
+              {
+                "event_ref": "EVT-1001",
+                "why": "First failed logon for j.rivera from 10.10.20.55 at 02:14."
+              },
+              {
+                "event_ref": "EVT-1002",
+                "why": "37 more failures about every 5 seconds, which looks automated."
+              },
+              {
+                "event_ref": "EVT-1003",
+                "why": "A successful logon from the same address right after the failures."
+              },
+              {
+                "event_ref": "EVT-1004",
+                "why": "41 SMB connections from 10.10.20.55 during the same window."
+              }
+            ],
+            "evidence_still_needed": [
+              "What j.rivera's account did after the 02:17 logon",
+              "Which device is using 10.10.20.55",
+              "Whether the same address tried other accounts or hosts"
+            ],
+            "summary": "An unknown device guessed j.rivera's password and then logged in at 2am, outside the user's normal hours. This needs an investigation right away."
+          }
+        }
+      ]
+    }
+  ],
+  "manager|ALERT-002": [
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        1210,
+        90
+      ],
+      "delay": 0.9,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "assign_to_triage",
+          "input": {
+            "note": "Encoded PowerShell on the file server under a service account. Check whether this matches a known scheduled job.",
+            "priority_hint": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "usage": [
+        1340,
+        20
+      ],
+      "delay": 0.5,
+      "content": [
+        {
+          "type": "text",
+          "text": "Assigned to triage."
+        }
+      ]
+    }
+  ],
+  "triage|ALERT-002": [
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        1690,
+        72
+      ],
+      "delay": 1.0,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_related_events",
+          "input": {
+            "host": "FS01"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        2350,
+        92
+      ],
+      "delay": 0.9,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "svc_backup"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "NightlyBackup"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "usage": [
+        2620,
+        380
+      ],
+      "delay": 1.5,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "classification": "Approved nightly backup script",
+            "category": "benign_activity",
+            "verdict": "likely_false_alarm",
+            "severity": "low",
+            "priority": "P4",
+            "recommended_next_step": "close_as_false_alarm",
+            "confidence": 0.85,
+            "evidence": [
+              {
+                "event_ref": "EVT-2001",
+                "why": "The NightlyBackup task was created by IT in June to run at 01:00 as svc_backup."
+              },
+              {
+                "event_ref": "EVT-2002",
+                "why": "The PowerShell run was started by Task Scheduler under the backup account."
+              },
+              {
+                "event_ref": "EVT-2005",
+                "why": "The decoded script only compresses the shared folders and copies them to BACKUP01, the same as every night."
+              },
+              {
+                "event_ref": "EVT-2003",
+                "why": "Its only network connection was to the backup server."
+              }
+            ],
+            "evidence_still_needed": [
+              "Consider a tuning rule so this approved task stops raising alerts"
+            ],
+            "summary": "Encoded PowerShell often signals an attack, but the decoded script is the approved nightly backup. It is safe to close."
+          }
+        }
+      ]
+    }
+  ],
+  "manager|ALERT-003": [
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        1220,
+        94
+      ],
+      "delay": 0.9,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "assign_to_triage",
+          "input": {
+            "note": "New service installed late at night on WS02. Check who installed it and whether it was approved work.",
+            "priority_hint": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "usage": [
+        1350,
+        20
+      ],
+      "delay": 0.5,
+      "content": [
+        {
+          "type": "text",
+          "text": "Assigned to triage."
+        }
+      ]
+    }
+  ],
+  "triage|ALERT-003": [
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        1700,
+        74
+      ],
+      "delay": 1.0,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_related_events",
+          "input": {
+            "host": "WS02"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "tool_use",
+      "usage": [
+        2400,
+        120
+      ],
+      "delay": 1.0,
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "a.chen"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "RemoteHelpAgent"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "203.0.113.50"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "lookup_entity",
+          "input": {
+            "name": "rhagent.exe"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "usage": [
+        2760,
+        420
+      ],
+      "delay": 1.6,
+      "content": [
+        {
+          "type": "text",
+          "text": {
+            "classification": "Unapproved remote access tool installed by an admin account",
+            "category": "suspicious_admin_activity",
+            "verdict": "unclear",
+            "severity": "medium",
+            "priority": "P2",
+            "recommended_next_step": "escalate_to_investigation",
+            "confidence": 0.55,
+            "evidence": [
+              {
+                "event_ref": "EVT-3001",
+                "why": "a.chen logged in by Remote Desktop at 23:38, outside normal hours."
+              },
+              {
+                "event_ref": "EVT-3005",
+                "why": "Security logs show a.chen installed the RemoteHelpAgent service."
+              },
+              {
+                "event_ref": "EVT-3003",
+                "why": "The service runs with full system rights from an unknown file, rhagent.exe."
+              },
+              {
+                "event_ref": "EVT-3004",
+                "why": "Right after install, it connected to an outside address that is not an approved vendor."
+              }
+            ],
+            "evidence_still_needed": [
+              "Ask IT whether a.chen did this work",
+              "Check whether a.chen's account was used from anywhere unusual",
+              "Find out what rhagent.exe is and who makes it"
+            ],
+            "summary": "This could be real IT work or a stolen admin account. The tool is not approved and talks to an unknown outside address, so a person should look at it."
+          }
+        }
+      ]
+    }
+  ]
+}
